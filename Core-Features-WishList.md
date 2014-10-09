@@ -11,4 +11,18 @@ These are some rough basic features that should be included in BE MVC.
 7. Module,Plugins,Extensions development like http://www.bettercms.com/documentation/modules-for-developers
    database scripts are within the Package and it updates when installed, user don't have to do it manually.
 
+8. Offline and HTML5 Local Storage functionality. 
+
+9. Cache Static Files [CSS,JS,HTML pages] using subdomain, with settings from Admin. 
+
+    [https://github.com/madskristensen/StaticWebHelper](https://github.com/madskristensen/StaticWebHelper)
+ 
+10. Move as much web.config out to be edited and controlled only by Admin side, no need to manually edit web.config file for anything.
+
+11. All customizations needed for Blog can be done through Admin Section, no need for manual editing using Visual Studio.
+
+
+12. Built-in Theme Editor in /admin/theme/editor
+
+
 
