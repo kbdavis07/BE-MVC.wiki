@@ -5,6 +5,8 @@
 
 Mostly Generic Classes that are shared through out the application.
 
+Each Section is written as a Nuget Package using MEF
+
 **Business Logic Layer (BLL)**
   1. Data Model
   2. Input Model
@@ -20,8 +22,30 @@ Mostly Generic Classes that are shared through out the application.
 
 ## API
 
+## Utilities  (Tools) 
 
-## BE.Web
+**Base Areas**
+
+### Admin  (MEF Nuget Package within BE.Core?, used as Base Function for other Functions)
+
+
+### Security
+
+
+### File System
+
+### Logging
+
+
+
+
+
+
+
+
+
+
+## BE.Web     
 
   1. Controllers
   2. Views
@@ -40,11 +64,61 @@ Mostly Generic Classes that are shared through out the application.
 
 
 
+
+
+
+
+
+
+
+
+
+
 ### "Functions"  Plugins
 
 Each "Function" of the web application is put into Nuget Packages which uses MEF.
 
-Organize Architecture by Function first then by Separation of Concern (BLL,DAL,Web, and etc).
+Architecture is Organize by Function first then by Separation of Concern (BLL,DAL,Web, and etc).
+
+Example: Post
+
+------------------------
+Nuget Package Contents
+------------------------
+Post.nuget
+  Post.xml  (Nuget Feed Information)
+
+  Setup (Contains all of the Database Scripts needed, deleted by system once completed successful install)
+
+  BE.Post.DLL   (Compiled Post Source Code)
+--------------------
+
+BE.Post.DLL  <--- Full Source Code not compiled contains:
+
+/Admin  <-- Base Module inside of Post inherits from BE.Core.Admin Nuget Package
+    
+    1.Models  (Editor,Post, and etc)
+
+    2.Controllers (Post,Edit and etc)  MainSite/Admin/Post/Edit  <-- Controller Factory ?
+
+    3.Views  (Base Admin section views of Admin within site Admin)
+         post.cshtml   
+
+/Models
+    
+    A. Business Logic Layer (BLL)  <-- Base is at BE.Core.BLL   
+  
+    B. Data Access Layer (DAL)    <-- Base is at BE.Core.DAL   
+
+    C. View Models (VM)  {If needed combines BLL to return to view if more than one model is needed}
+
+
+/Controllers   (MainSite.com/Post/{Action}/ {ID} )
+
+/Views ?  (Default Post Theme in case Website does not have a theme) Otherwise get from /themes/{Current}
+
+
+
 
 Anything that a "Function" need is self-contained within the Function, it can also use external sources using the source API, can also be internal within the application like another Plugin.
 
@@ -68,3 +142,6 @@ End goal for BE.Core is to be as small as possible and only used as "glue" to ho
 Only share code in the BE.Core that are common with other functions and to help reduce the size of each function.
 
 Specific code for a function should only be within that function.
+
+
+
