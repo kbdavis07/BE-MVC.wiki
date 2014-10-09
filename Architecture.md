@@ -52,6 +52,7 @@ Function code would not be in many different locations in the application.
 Like currently code for Post in BE is located in many different locations:
 
 BE.Core
+
 BE.Web
 
 All functions need to have all code self-contain within itself.
@@ -60,4 +61,8 @@ If 3 or more functions share the same code it should then be factor into the BE.
 
 Other wise if only 2 share then they can consume code from each other. 
 
+End goal for BE.Core is to be as small as possible and only used as "glue" to hold the application together, does not provide overall functionality of entire application.
 
+Only share code in the BE.Core that are common with other functions and to help reduce the size of each function.
+
+Specific code for a function should only be within that function.
