@@ -2,7 +2,36 @@ These are some rough basic features that should be included in BE MVC.
 
 
 1. Entity Framework (Code First)
-2. Modular with Managed Extensibility Framework (MEF) and Nuget
+
+2. Modular with Managed Extensibility Framework (MEF) and Nuget Organized by Function then Separation of    Concern (SoC).
+
+Example: Plugin / Module / Post
+
+BE.Post.DLL    <--- Function
+------------
+Separations of Concern below:
+
+/Controller   
+/Model
+/Views
+/API
+/Setup
+
+All compile into a Single DLL  [BE.Post.DLL] that goes in the
+
+/Plugins/Module/Folder <----- 
+
+/Plugins/Module/Post
+/Plugins/Module/Page
+/Plugins/Module/Admin
+/Plugins/Module/Accounts
+
+Extensions and Widgets that belongs to a Plugin when it's Parent {Module} is uninstalled all associated
+plugins that belong to it is also uninstalled.
+
+This have a true "Clean" uninstall.  
+
+
 3. Have repository support for XML,and other data sources not supported by EF. 
 4. Option to have URL's without /post or /page   Http://MainWebsite.com/Page   or Http://MainWebsite.com/Post
 5. Intelsense Support in Visual Studio for all elements of BE.
