@@ -14,7 +14,7 @@
   2. Repository 
   3. EF
   4. Providers (Not supported by EF, XML,Object Databases, web services)
-  5. Caching  (Server and Client Side (HTML5 Local storage, Cookies) )
+  5. Caching  (Server [Application Cache and Session] and Client Side [HTML5 Local storage and Cookies])
 
 
 
