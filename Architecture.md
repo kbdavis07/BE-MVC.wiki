@@ -3,6 +3,8 @@
 
 ## BE.Core   (Only contain parts that are shared with other "Functions" in application)
 
+Mostly Generic Classes that are shared through out the application.
+
 **Business Logic Layer (BLL)**
   1. Data Model
   2. Input Model
