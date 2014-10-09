@@ -12,10 +12,15 @@ BE.Post.DLL    <--- Function
 Separations of Concern below:
 
 /Controller   
+
 /Model
+
 /Views
+
 /API
-/Setup
+
+/Setup  <--- Not complied deletes after install
+
 
 All compile into a Single DLL  [BE.Post.DLL] that goes in the
 
