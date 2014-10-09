@@ -27,9 +27,13 @@ All compile into a Single DLL  [BE.Post.DLL] that goes in the
 /Plugins/Module/Folder <----- 
 
 /Plugins/Module/Post
+
 /Plugins/Module/Page
+
 /Plugins/Module/Admin
+
 /Plugins/Module/Accounts
+
 
 Extensions and Widgets that belongs to a Plugin when it's Parent {Module} is uninstalled all associated
 plugins that belong to it is also uninstalled.
@@ -58,5 +62,5 @@ This have a true "Clean" uninstall.
 
 12. Built-in Theme Editor in /admin/theme/editor
 
-
+13. Fire and Forget Recurring Jobs (Tasks) with HangFire [(http://hangfire.io)](http://hangfire.io)
 
