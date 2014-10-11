@@ -1,5 +1,41 @@
 # BE MVC Architecture
 
+Architecture is physically broken down and organized by each Function within BlogEngine.net and then by Separation of Concern for Each Function.
+
+Example: Post  (Function)
+
+Post (Function) All of the code and resources require to make Post (Function) work is physically contained within the /Post Folder.
+
+This includes all of the models, data, controllers and web pages (views) needed for it to work. 
+
+This allows BlogEngine.Net to be fully modular and can easily switch out "Functions" if needed at any time without having to dig through out the application to get rid of code remains from a function that was removed.
+
+This also helps with updating future versions, all that is needed is to update the specific part and that is it instead of doing a full application update for some few areas.
+
+Updates now can just directly target the Function being updated and that is it.
+
+At run time on server each "Function" would be a compiled .DLL file which contains all of the resources it need to operate.
+
+Functions would be physically located in the /Plugins  Folder
+
+
+
+ /App_Data    <--- All Files that need write permissions are stored in the /App_Data folder
+      
+
+      /Storage
+
+
+      /Plugins
+             
+            /Modules
+            
+                 /Post
+
+
+
+
+
 
 ## BE.Core   (Only contain parts that are shared with other "Functions" in application)
 
@@ -7,18 +43,31 @@ Mostly Generic Classes that are shared through out the application.
 
 Each Section is written as a Nuget Package using MEF
 
-**Business Logic Layer (BLL)**
-  1. Data Model
-  2. Input Model
-  3. View Model
+# Models
+
+## Business Logic Layer (BLL)
+  
+      1. Data Model
+  
+      2. Input Model
+  
+      3. View Model
  
-**Data Access Layer (DAL) **
+## Data Access Layer (DAL) 
    
-  1. Unit of Work 
-  2. Repository 
-  3. EF
-  4. Providers (Not supported by EF, XML,Object Databases, web services)
-  5. Caching  (Server [Application Cache and Session] and Client Side [HTML5 Local storage and Cookies])
+         1. Unit of Work 
+  
+         2. Repository 
+         
+         3. EF
+
+         4. Providers (Not supported by EF, XML,Object Databases, web services)
+  
+         5. Caching  (Server [Application Cache and Session] and Client Side [HTML5 Local storage and Cookies])
+
+
+
+
 
 ## API
 
